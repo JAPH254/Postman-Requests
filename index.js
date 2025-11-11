@@ -40,7 +40,7 @@ async function createObject(id, name, info = {}) {
   }
 }
 
-// ---------- UPDATE OBJECT ----------
+//  UPDATE OBJECT 
 async function updateObject(id, updatedInfo = {}) {
   try {
     const res = await fetch(`${BASE_URL}/${id}`, {
@@ -54,7 +54,7 @@ async function updateObject(id, updatedInfo = {}) {
   }
 }
 
-// ---------- DELETE OBJECT ----------
+//  DELETE OBJECT 
 async function deleteObject(id) {
   try {
     const res = await fetch(`${BASE_URL}/${id}`, {
