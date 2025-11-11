@@ -7,8 +7,10 @@ async function getAllObjects() {
   try {
     const res = await fetch(BASE_URL);
     const data = await res.json();
+    console.log(data)
     return data;
   } catch (err) {
+    console.log(err)
   }
 }
 
@@ -17,8 +19,10 @@ async function getObjectById(id) {
   try {
     const res = await fetch(`${BASE_URL}/${id}`);
     const data = await res.json();
+    console.log(data)
     return data;
   } catch (err) {
+    console.log(err)
   }
 }
 
@@ -35,8 +39,10 @@ async function createObject(id, name, info = {}) {
       }),
     });
     const data = await res.json();
+    console.log(data)
     return data;
   } catch (err) {
+    console.log(err)
   }
 }
 
@@ -49,8 +55,10 @@ async function updateObject(id, updatedInfo = {}) {
       body: JSON.stringify(updatedInfo),
     });
     const data = await res.json();
+    console.log(data)
     return data;
   } catch (err) {
+    console.log(err)
   }
 }
 
@@ -60,7 +68,11 @@ async function deleteObject(id) {
     const res = await fetch(`${BASE_URL}/${id}`, {
       method: "DELETE",
     });
+    console.log(
+      res
+    )
   } catch (err) {
+    console.log(err)
   }
 }
 
@@ -68,9 +80,9 @@ async function deleteObject(id) {
 
 // (Uncomment to test)
 getAllObjects();
-// getObjectById(1);
-// createObject(10, "Test Object", { year: 2025, price: 100 });
-// updateObject(10, { name: "Updated Test Object" });
-// deleteObject(10);
+getObjectById(1);
+createObject(10, "Test Object", { year: 2025, price: 100 });
+updateObject(10, { name: "Updated Test Object" });
+deleteObject(10);
 
 export { getAllObjects, getObjectById, createObject, updateObject, deleteObject };
