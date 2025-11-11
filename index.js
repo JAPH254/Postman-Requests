@@ -47,42 +47,25 @@ async function createObject(id, name, info = {}) {
 }
 
 //  UPDATE OBJECT 
-async function updateObject(id, updatedInfo = {}) {
+async function getObjects(ids) {
   try {
-    const res = await fetch(`${BASE_URL}/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updatedInfo),
+    const res = await fetch(`${BASE_URL}?ids=${ids.join(",")}`, {
+      method: "GET",
     });
     const data = await res.json();
     console.log(data)
     return data;
   } catch (err) {
     console.log(err)
-  }
+  } 
 }
 
-//  DELETE OBJECT 
-async function deleteObject(id) {
-  try {
-    const res = await fetch(`${BASE_URL}/${id}`, {
-      method: "DELETE",
-    });
-    console.log(
-      res
-    )
-  } catch (err) {
-    console.log(err)
-  }
-}
+
 
 //  EXAMPLE USAGE
-
-// (Uncomment to test)
 getAllObjects();
 getObjectById(1);
 createObject(10, "Test Object", { year: 2025, price: 100 });
-updateObject(10, { name: "Updated Test Object" });
-deleteObject(10);
+getObjects([10, 7]);
 
-export { getAllObjects, getObjectById, createObject, updateObject, deleteObject };
+export { getAllObjects, getObjectById, createObject , getObjects };
